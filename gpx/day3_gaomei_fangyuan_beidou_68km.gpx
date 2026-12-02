@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Taiwan Coast to Clouds Expedition" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Day 3 - Wuqi &amp; Gaomei to Lukang, Fangyuan Sea-Ox &amp; Beidou/Yuanlin (~68 km)</name><desc>Wuqi -&gt; Gaomei Wetlands -&gt; Qingshui Tube Rice -&gt; Lukang Old Town -&gt; Fangyuan Sea-Ox &amp; Mangrove Skywalk -&gt; Wanggong Lighthouse -&gt; Beidou / Kindness Hotel Yuanlin</desc></metadata>
+  <wpt lat="24.2546" lon="120.5318"><name>Ousea Hotel Wuqi (Start)</name><desc>07:45 roll-out</desc></wpt>
+  <wpt lat="24.3119" lon="120.5494"><name>Gaomei Wetlands Boardwalk</name><desc>691m timber walkway &amp; 18 wind turbines</desc></wpt>
+  <wpt lat="24.2695" lon="120.5752"><name>Qingshui Tube Rice &amp; TRA Qingshui</name><desc>Braised pork rice + Two-Iron bailout</desc></wpt>
+  <wpt lat="24.0528" lon="120.4357"><name>Lukang Old Street &amp; Longshan Temple</name><desc>Nine-Turns Lane &amp; vermicelli/buns</desc></wpt>
+  <wpt lat="23.9248" lon="120.3125"><name>Fangyuan Putian Temple &amp; Sea-Ox</name><desc>Book low-tide ox-cart (0932-252814)</desc></wpt>
+  <wpt lat="23.9682" lon="120.3237"><name>Fangyuan Mangrove Skywalk &amp; Lighthouse</name><desc>37m striped octagonal lighthouse &amp; oyster cakes</desc></wpt>
+  <wpt lat="23.8726" lon="120.5256"><name>Beidou Big Dipper Homestay (Alt N3)</name><desc>Budget Route 1 stop</desc></wpt>
+  <wpt lat="23.9608" lon="120.5698"><name>Kindness Hotel Yuanlin (N3)</name><desc>Free washers/dryers/snacks + TRA Yuanlin bailout</desc></wpt>
+  <trk><name>Day 3 - Wuqi &amp; Gaomei to Lukang, Fangyuan Sea-Ox &amp; Beidou/Yuanlin (~68 km)</name><trkseg>
+    <trkpt lat="24.2546" lon="120.5318"/>
+    <trkpt lat="24.3119" lon="120.5494"/>
+    <trkpt lat="24.2695" lon="120.5752"/>
+    <trkpt lat="24.1650" lon="120.5020"/>
+    <trkpt lat="24.0528" lon="120.4357"/>
+    <trkpt lat="23.9682" lon="120.3237"/>
+    <trkpt lat="23.9248" lon="120.3125"/>
+    <trkpt lat="23.8726" lon="120.5256"/>
+    <trkpt lat="23.9608" lon="120.5698"/>
+  </trkseg></trk>
+</gpx>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIELD // TW-07: Coast to Clouds — Expedition Command Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600;800&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111314;
+      --surface: #191C1E;
+      --alt: #24282B;
+      --border: #2E3336;
+      --ink: #F2F2EE;
+      --muted: #969B9E;
+      --signal: #E76120;
+      --signal-text: #F2783D;
+      --signal-on: #111211;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); pb: 10px; }
+    .hazard-strip { height: 8px; background: repeating-linear-gradient(45deg, var(--signal) 0 8px, var(--bg) 8px 16px); }
+    .xray-grid {
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .kpis { display: flex; gap: 6px; flex-wrap: wrap; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); padding: 5px 10px; font-size: 11px; }
+    .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.1s; font-family: 'JetBrains Mono', monospace;
+    }
+    .btn:hover { color: var(--ink); border-color: var(--signal); }
+    .btn.active { background: var(--signal); color: var(--signal-on); border-color: var(--signal); }
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 14px; position: relative; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+    .grid { display: grid; gap: 12px; }
+    .g2 { grid-template-columns: 1fr 1.35fr; }
+    @media (max-width: 780px) { .g2 { grid-template-columns: 1fr; } }
+    .subhead { font-size: 11px; text-transform: uppercase; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin: 0 0 6px; }
+    ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    .cv-bracket {
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .cv-bracket::before { content: "+"; position: absolute; top: -7px; left: -4px; font-family: monospace; color: var(--signal); }
+    .cv-bracket::after { content: "+"; position: absolute; bottom: -7px; right: -4px; font-family: monospace; color: var(--signal); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hazard Bar Top -->
+    <div class="hazard-strip"></div>
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--signal-text)">[FIELD // SYSTEM v2 · ARCHITECTURE 85/10/5 · ASPHALT + ORANGE]</div>
+        <h1 style="margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-0.035em;text-transform:uppercase;">FIELD // TW-07: Coast to Clouds Expedition</h1>
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px;">SUN JAN 03 – SAT JAN 09, 2027 · 5 ADULTS · NE MONSOON TAILWIND ➔ 2,300M PEAK ➔ TAIPEI FINALE</div>
+      </div>
+      <div class="kpis mono">
+        <div class="kpi">[01] 🚴 ~210 KM RIDE</div>
+        <div class="kpi">[02] ⛰️ 2,300 M PEAK</div>
+        <div class="kpi">[03] 🎒 ≤ 7.0 KG PACK</div>
+        <div class="kpi" style="border-color:var(--signal);color:var(--signal-text);">[04] 💰 ~S$192–255 / PAX</div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div class="nav-tabs" id="day-tabs"></div>
+      <div class="nav-tabs">
+        <button class="btn active" id="btn-tab-route" onclick="setTab('route')">[01] ROUTE TELEMETRY</button>
+        <button class="btn" id="btn-tab-hotel" onclick="setTab('hotel')">[02] CERTIFIED HOTELS</button>
+        <button class="btn" id="btn-tab-pack" onclick="setTab('pack')">[03] 7.0 KG PACK SPEC</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Route & Scenery -->
+    <div id="tab-route" class="grid g2">
+      <div class="card cv-bracket">
+        <div class="card-head">
+          <span class="mono" style="font-weight:700;">+ ELEVATION & CLIMATE TELEMETRY</span>
+          <span class="mono" id="elev-badge" style="color:var(--signal-text);font-weight:700;"></span>
+        </div>
+        <div class="xray-grid" style="border:1px solid var(--border);background:#111314;padding:8px;">
+          <svg id="elev-svg" viewBox="0 0 340 120" style="width:100%;height:130px;cursor:pointer;display:block;"></svg>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);" class="mono">
+          <span id="temp-txt" style="color:var(--muted);font-size:11px;"></span>
+          <strong id="stay-txt" style="color:var(--ink);font-size:11px;"></strong>
+        </div>
+      </div>
+
+      <div class="card cv-bracket">
+        <div class="card-head">
+          <div>
+            <div id="d-title" style="font-size:16px;font-weight:800;letter-spacing:-0.02em;text-transform:uppercase;"></div>
+            <div id="d-mode" class="mono" style="color:var(--muted);font-size:11px;margin-top:2px;"></div>
+          </div>
+          <a id="d-map" class="btn active" href="#" target="_blank" rel="noopener" style="text-decoration:none;padding:5px 10px;">MAP ↗</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div class="subhead">[CHECKPOINTS & SCENERY]</div>
+            <ul id="d-stops" style="font-size:12px;"></ul>
+          </div>
+          <div>
+            <div class="subhead">[MUST-EAT ANCHORS]</div>
+            <ul id="d-food" style="font-size:12px;"></ul>
+          </div>
+        </div>
+        <div id="d-cue" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted);font-size:11px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Hotels vs Airbnb -->
+    <div id="tab-hotel" class="card cv-bracket" style="display:none;">
+      <div class="card-head">
+        <span class="mono" style="font-weight:800;">[02] OFFICIAL 自行車友善旅宿 VS AIRBNB AUDIT</span>
+        <div class="mono" style="color:var(--signal-text);font-weight:700;">SAVINGS: ~S$200–275 TOTAL + 2 BATHS EVERY NIGHT</div>
+      </div>
+      <table class="mono">
+        <thead>
+          <tr>
+            <th>Night</th>
+            <th>Stage & Stop</th>
+            <th>Recommended Hotel (Quad + Double)</th>
+            <th>Hotel All-In</th>
+            <th>Airbnb All-In</th>
+            <th>Cyclist & Logistics Edge</th>
+          </tr>
+        </thead>
+        <tbody id="hotel-tbody">
+          <tr><td>N1</td><td>Hsinchu</td><td>Persimmon Hotel / Guide Hotel / Howard Plaza</td><td style="color:var(--signal-text)">NT$3,500 (~S$137)</td><td style="color:var(--muted)">NT$5,200</td><td>Gov't-certified 自行車友善旅宿 · indoor lobby bikes</td></tr>
+          <tr><td>N2</td><td>Wuqi / Dajia</td><td>Ousea Hotel Wuqi / Taichung Port Hotel</td><td style="color:var(--signal-text)">NT$5,500 (~S$216)</td><td style="color:var(--muted)">NT$5,200</td><td>Taichung Port won Central Taiwan Popular Award (CCTV bike zone & wash bay)</td></tr>
+          <tr><td>N3</td><td>Yuanlin</td><td>Kindness Hotel Yuanlin / Tian Zhong Hotel</td><td style="color:var(--signal-text)">NT$5,600 (~S$220)</td><td style="color:var(--muted)">NT$4,900</td><td>FREE washers/dryers + late snack bar (pre-confirm 5 indoor bikes)</td></tr>
+          <tr><td>N4</td><td>Chiayi</td><td>Liyaou Hotel / Orange Hotel Wenhua</td><td style="color:var(--signal-text)">NT$4,400 (~S$173)</td><td style="color:var(--muted)">NT$5,200</td><td>0 bikes overnight (Giant drop 15:00) · FREE N5 Alishan bag hold</td></tr>
+          <tr><td>N5</td><td>Fenqihu</td><td>Fenqihu Hotel / Ming Yang Direct (Agoda/Booking)</td><td style="color:var(--signal-text)">NT$3,800 (~S$149)</td><td style="color:var(--muted)">NT$5,200</td><td>Zero bikes · skips +15.5% Airbnb fee · cypress tub & railway bento</td></tr>
+          <tr><td>N6</td><td>Taipei A1</td><td>CityInn II/III / Bee House / Finders</td><td style="color:var(--signal-text)">NT$5,800 (~S$227)</td><td style="color:var(--muted)">NT$5,800</td><td>Zero bikes · legal hotel · FREE Day 7 bags till 19:15 Airport MRT</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;padding:8px;border:1px solid var(--border);background:#111314;display:flex;justify-content:space-between;align-items:center;" class="mono">
+        <span style="color:var(--muted);font-size:11px;">MANDARIN BOOKING NOTE (NIGHTS 1–3): <code style="color:var(--signal-text)">「單車環島旅客，攜帶5台公路/旅行自行車，請協助安排室內上鎖/監控停放區」</code></span>
+        <button class="btn active" onclick="navigator.clipboard.writeText('單車環島旅客，攜帶5台公路/旅行自行車，請協助安排室內上鎖/監控停放區');alert('Note copied!');">COPY NOTE</button>
+      </div>
+    </div>
+
+    <!-- Tab 3: Pack Spec -->
+    <div id="tab-pack" class="card cv-bracket" style="display:none;">
+      <div class="card-head">
+        <span class="mono" style="font-weight:800;">[03] CARRY-ON SPEC // ≤ 7.00 KG CAP (30–35L SOFT PACK)</span>
+        <span class="mono" id="pack-readout" style="color:var(--signal-text);font-weight:700;"></span>
+      </div>
+      <div style="height:6px;background:var(--border);margin-bottom:12px;">
+        <div id="pack-bar" style="height:100%;background:var(--signal);width:0%;"></div>
+      </div>
+      <div id="pack-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;"></div>
+    </div>
+
+    <!-- Hazard Bar Bottom -->
+    <div class="hazard-strip"></div>
+  </div>
+
+  <script>
+    const DAYS = [
+      { d:1, l:"D01", r:"TAIPEI ➔ HSINCHU", m:"TRA Express + 18 km Shakedown", e:25, el:"25M COAST", t:"🌬️ 16–20°C Breezy", s:"Persimmon / Guide (自行車友善旅宿)", map:"https://www.google.com/maps/dir/?api=1&origin=Giant+Hsinchu+Zhonghua+Store%2C+Hsinchu%2C+Taiwan&destination=Giant+Hsinchu+Zhonghua+Store%2C+Hsinchu%2C+Taiwan&waypoints=Nanliao+Fishing+Port%2C+Hsinchu%7CSea+Sky+Line%2C+Hsinchu&travelmode=bicycling", stops:["13:15 Giant Hsinchu 5-bike sizing","14:30 Nanliao Fish Scale Steps","15:30 17km Coastline sunset loop"], food:["廟口鴨香飯 Smoked duck rice","郭家元祖潤餅 & 王記蚵仔煎","東門市場 Noodle & craft beer alleys"], cue:"👁️ Shoot low across crescent white steps at Nanliao; frame road bikes silhouetted at Sea-Sky Line." },
+      { d:2, l:"D02", r:"HSINCHU ➔ WUQI", m:"72 km Ride · NE-Tailwind + Coastal Bluffs", e:93, el:"93M BLUFF", t:"🌬️ 16–21°C Tailwind", s:"Ousea / Taichung Port (自行車友善旅宿)", map:"https://www.google.com/maps/dir/?api=1&origin=Giant+Hsinchu+Zhonghua+Store%2C+Hsinchu%2C+Taiwan&destination=Wuqi+District%2C+Taichung%2C+Taiwan&waypoints=Xiangshan+Wetland+Crab-Watching+Boardwalk%2C+Hsinchu%7CQiding+Tunnel%2C+Zhunan%7CCape+of+Good+Hope%2C+Houlong%7CBaishatun+Gongtian+Temple%7CTongxiao+Shrine%7CDajia+Jenn+Lann+Temple&travelmode=bicycling", stops:["08:30 Xiangshan Boardwalk (Mon OPEN)","10:30 Qiding WWII Brick Tunnels","12:00 Guogang 1922 Tunnels & Cape Good Hope","16:15 Dajia Jenn Lann Temple"], food:["通霄王煎包 Pork-and-chive buns","嘉家樂肉圓 & 康家阿媽ㄟ粉腸","大甲芋頭城 Hot taro soup + 綠豆沙"], cue:"👁️ Spot WWII strafing craters on Qiding north arch; check Xiangshan tides night before." },
+      { d:3, l:"D03", r:"WUQI ➔ YUANLIN/BEIDOU", m:"68 km Ride · Wetlands & Sea-Ox Flats", e:20, el:"0–20M FLATS", t:"☀️ 17–22°C Coastal", s:"Kindness / Tian Zhong (自行車友善旅宿)", map:"https://www.google.com/maps/dir/?api=1&origin=Wuqi+District%2C+Taichung%2C+Taiwan&destination=Yuanlin+City%2C+Changhua%2C+Taiwan&waypoints=Gaomei+Wetlands%2C+Taichung%7CLukang+Old+Street%7CFangyuan+Putian+Temple%7CFangyuan+Lighthouse%7CBeidou+Township&travelmode=bicycling", stops:["08:00 Gaomei Wetlands 691m boardwalk","11:30 Lukang 9-Turns Alley & Longshan","14:15 Fangyuan Sea-Ox mudflat trek","16:00 Mangrove Skywalk & Lighthouse"], food:["清水阿財米糕 Braised pork tube rice","王罔麵線糊 & 老龍師肉包","Mudflat charcoal-roasted pearl oysters"], cue:"👁️ Pre-book Fangyuan Sea-Ox (0932-252814) for low tide; wash all kits free at Kindness Hotel." },
+      { d:4, l:"D04", r:"BEIDOU ➔ CHIAYI", m:"52 km Final Stage · Bike Return 15:00", e:45, el:"45M PLAIN", t:"☀️ 18–23°C Sunny", s:"Liyaou / Orange (0 bikes overnight)", map:"https://www.google.com/maps/dir/?api=1&origin=Beidou+Township%2C+Changhua%2C+Taiwan&destination=Giant+Chiayi%2C+298+Linsen+West+Road%2C+Chiayi%2C+Taiwan&waypoints=Xiluo+Bridge%2C+Yunlin%7CDounan+Station%7CMinxiong+Station&travelmode=bicycling", stops:["08:40 1.9km Xiluo Crimson Truss Bridge","09:15 丸莊/瑞春 clay soy-vat courtyards","14:30 Return 5 bikes at Giant Chiayi","16:15 Hinoki Village 1914 cypress dorms"], food:["琴連碗粿城 & 西螺麻糬大王","民雄鵝肉亭 Roast saltwater goose","林聰明沙茶魚頭 + 火雞肉飯"], cue:"👁️ Shoot straight down Xiluo 31-span red truss; store bags at hotel desk for Night 5 Alishan." },
+      { d:5, l:"D05", r:"CHIAYI ➔ FENQIHU & SHIZHUO", m:"Forest Train ➔ 13:00 Van Trunk Meet", e:1976, el:"1,976M RIDGE", t:"🌫️ 6–12°C Mountain", s:"Fenqihu Hotel / Ming Yang Direct", map:"https://www.google.com/maps/dir/?api=1&origin=Chiayi+Station%2C+Taiwan&destination=THSR+Chiayi+Station%2C+Taiwan&waypoints=Fenqihu+Old+Street%7CShizhuo+Trails%7CEryanping+Trail%7CTefuye+Historic+Trail+Zizhong+Entrance%7CGuanziling+Hot+Spring&travelmode=driving", stops:["09:00 Narrow-gauge Forest Train","13:00 Van meets with bags in trunk","13:15 Shizhuo Tea-Mist Loop hike","16:30 Eryanping sunset cloud waterfalls"], food:["Fenqihu wooden-box railway bento","百年檜木甜甜圈 + 愛玉伯ㄟ厝","游芭絲 YUPASU Tsou BBQ (Thu OPEN)"], cue:"👁️ Down jacket mandatory (6–12°C); capture amber cloud waterfalls tumbling past Eryanping tea terraces." },
+      { d:6, l:"D06", r:"TEFUYE (2,300M) ➔ TAIPEI", m:"2,300m Cypress Rail ➔ Mud Soak ➔ HSR", e:2300, el:"2,300M PEAK", t:"❄️ 4–10°C ➔ ♨️ 40°C", s:"CityInn II/III / Bee House (Fri)", map:"https://www.google.com/maps/search/?api=1&query=Tefuye+Historic+Trail+Zizhong+Entrance+Taiwan", stops:["09:00 Tefuye Historic Trail (7.4km flat)","10:30 1,000-yr cypress logging trestles","15:45 Guanziling volcanic mud springs","20:15 THSR Bullet Train to Taipei Main"], food:["High-mountain Alishan Oolong tea","竹香園甕缸雞 Longan clay-oven chicken","Chicken-oil bamboo shoots & wild ferns"], cue:"👁️ Dark swimwear for mud springs; Friday Taipei arrival avoids Saturday 1.8× hotel surge." },
+      { d:7, l:"D07", r:"TAIPEI SHOPPING ➔ TPE", m:"Walking + MRT A1 (Shopping Day 7 Only)", e:15, el:"15M BASIN", t:"🏙️ 15–19°C Urban", s:"Free Hotel Bags till 19:15", map:"https://www.google.com/maps/search/?api=1&query=Dihua+Street+Taipei+Taiwan", stops:["09:30 Dihua 1920s tea & dry-goods","12:45 Zhongshan & Chifeng boutiques","15:30 Chia Te / SunnyHills pastries","19:15 Airport MRT Express to TPE"], food:["Yongle Market brunch + almond tofu","林華泰茶行 & 有記名茶 Oolong","Shin Yeh / Jin Peng Lai farewell banquet"], cue:"👁️ Unfold 100g 20L nylon tote for pineapple cakes; SQ/TR cannot use In-Town check-in." }
+    ];
+
+    const PACK_ITEMS = [
+      { id:"bag", name:"30–35L Soft Backpack (pannier-ready)", kg:0.85, checked:true },
+      { id:"bibs", name:"2× Padded Cycling Bibs + 2× Jerseys", kg:0.65, checked:true },
+      { id:"shell", name:"Ultralight Windproof Shell + Warmers", kg:0.28, checked:true },
+      { id:"mount", name:"Clip-On Phone Handlebar Mount + Pouch", kg:0.08, checked:true },
+      { id:"strap", name:"TRA Two-Iron Velcro Rail Strap", kg:0.02, checked:true },
+      { id:"optics", name:"Photochromic Glasses + Full-Finger Gloves", kg:0.12, checked:true },
+      { id:"base", name:"Merino Base Top + Casual Shirt + Light Shorts", kg:0.55, checked:true },
+      { id:"undies", name:"3× Merino Socks + 3× Underwear + Mesh Bag", kg:0.32, checked:true },
+      { id:"head", name:"Beanie + Neck Buff (Down Jacket worn = 0g)", kg:0.11, checked:true },
+      { id:"swim", name:"Dark Swim Shorts + Microfiber Towel + Slides", kg:0.42, checked:true },
+      { id:"elec", name:"10,000mAh Power Bank + GaN Charger + Cables", kg:0.38, checked:true },
+      { id:"kit", name:"≤100ml Toiletries + Passport + 20L Tote", kg:0.45, checked:true }
+    ];
+
+    let cur = 0;
+    function renderTabs() {
+      document.getElementById("day-tabs").innerHTML = DAYS.map((d, i) => `
+        <button class="btn ${i===cur?'active':''}" onclick="setDay(${i})">${d.l}</button>
+      `).join("");
+    }
+
+    function renderElev() {
+      const svg = document.getElementById("elev-svg");
+      const w = 340, h = 100, px = 14, py = 12, maxE = 2500;
+      const pts = DAYS.map((item, i) => ({
+        x: px + (i / (DAYS.length - 1)) * (w - px * 2),
+        y: py + (1 - item.e / maxE) * (h - py),
+        item, i
+      }));
+      const poly = `M ${pts[0].x} ${h} ` + pts.map(p => `L ${p.x} ${p.y}`).join(" ") + ` L ${pts[pts.length - 1].x} ${h} Z`;
+      const line = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(" ");
+      const y1500 = py + (1 - 1500 / maxE) * (h - py);
+
+      svg.innerHTML = `
+        <line x1="${px}" y1="${h}" x2="${w - px}" y2="${h}" stroke="#2E3336" stroke-width="1" />
+        <line x1="${px}" y1="${y1500}" x2="${w - px}" y2="${y1500}" stroke="#E76120" stroke-dasharray="2 3" stroke-width="1" opacity="0.6" />
+        <text x="${w - px}" y="${y1500 - 3}" text-anchor="end" fill="#E76120" font-size="9" font-family="monospace">1,500M CLOUD LINE</text>
+        <path d="${poly}" fill="rgba(231,97,32,0.14)" />
+        <path d="${line}" fill="none" stroke="#E76120" stroke-width="2" />
+        ${pts.map(p => `
+          <g onclick="setDay(${p.i})">
+            <circle cx="${p.x}" cy="${p.y}" r="10" fill="transparent" />
+            <circle cx="${p.x}" cy="${p.y}" r="${p.i === cur ? 5 : 3}" fill="${p.i === cur ? '#E76120' : '#111314'}" stroke="#E76120" stroke-width="2" />
+            <text x="${p.x}" y="${h + 14}" text-anchor="middle" fill="${p.i === cur ? '#E76120' : '#969B9E'}" font-size="9" font-family="monospace" font-weight="${p.i === cur ? 'bold' : 'normal'}">${p.item.l}</text>
+          </g>
+        `).join("")}
+      `;
+    }
+
+    function renderDetails() {
+      const d = DAYS[cur];
+      document.getElementById("elev-badge").textContent = d.el;
+      document.getElementById("temp-txt").textContent = d.t;
+      document.getElementById("stay-txt").textContent = d.s;
+      document.getElementById("d-title").textContent = `[${d.l}] ${d.r}`;
+      document.getElementById("d-mode").textContent = d.m;
+      document.getElementById("d-map").href = d.map;
+      document.getElementById("d-stops").innerHTML = d.stops.map(s => `<li>• ${s}</li>`).join("");
+      document.getElementById("d-food").innerHTML = d.food.map(f => `<li>• ${f}</li>`).join("");
+      document.getElementById("d-cue").textContent = d.cue;
+    }
+
+    window.setDay = function(i) {
+      cur = i;
+      renderTabs();
+      renderElev();
+      renderDetails();
+    };
+
+    window.setTab = function(t) {
+      document.getElementById("tab-route").style.display = t === 'route' ? 'grid' : 'none';
+      document.getElementById("tab-hotel").style.display = t === 'hotel' ? 'block' : 'none';
+      document.getElementById("tab-pack").style.display = t === 'pack' ? 'block' : 'none';
+      document.getElementById("btn-tab-route").classList.toggle('active', t === 'route');
+      document.getElementById("btn-tab-hotel").classList.toggle('active', t === 'hotel');
+      document.getElementById("btn-tab-pack").classList.toggle('active', t === 'pack');
+    };
+
+    function renderPack() {
+      const box = document.getElementById("pack-grid");
+      box.innerHTML = PACK_ITEMS.map((item, idx) => `
+        <label style="border:1px solid var(--border);background:#111314;padding:6px;display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer;">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItem(${idx}, this.checked)" style="accent-color:var(--signal);" />
+          <span style="flex:1;">${item.name}</span>
+          <strong class="mono" style="color:var(--signal-text);">${item.kg.toFixed(2)} kg</strong>
+        </label>
+      `).join("");
+      updateWeight();
+    }
+
+    window.toggleItem = function(idx, val) {
+      PACK_ITEMS[idx].checked = val;
+      updateWeight();
+    };
+
+    function updateWeight() {
+      const sum = PACK_ITEMS.reduce((acc, it) => acc + (it.checked ? it.kg : 0), 0);
+      document.getElementById("pack-readout").textContent = `${sum.toFixed(2)} KG / 7.00 KG (${(7 - sum).toFixed(2)} KG SPARE)`;
+      document.getElementById("pack-bar").style.width = `${Math.min(100, (sum / 7) * 100)}%`;
+    }
+
+    setDay(0);
+    renderPack();
+  </script>
+</body>
+</html>

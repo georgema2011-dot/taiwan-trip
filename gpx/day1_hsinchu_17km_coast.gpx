@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Taiwan Coast to Clouds Expedition" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Day 1 - Hsinchu 17km Coastline Shakedown (~18 km)</name><desc>Giant Hsinchu Zhonghua -&gt; Nanliao Harbor &amp; Fish Scale Steps -&gt; Sea-Sky Line -&gt; City God Temple -&gt; Persimmon Hotel</desc></metadata>
+  <wpt lat="24.8065" lon="120.9768"><name>Giant Hsinchu Zhonghua Store</name><desc>Bike pickup &amp; sizing</desc></wpt>
+  <wpt lat="24.8489" lon="120.9203"><name>Nanliao Harbor &amp; Fish Scale Steps</name><desc>17km Coastline trailhead &amp; concrete tide steps</desc></wpt>
+  <wpt lat="24.8358" lon="120.9163"><name>Sea-Sky Line</name><desc>Sunset coastal bluff</desc></wpt>
+  <wpt lat="24.8045" lon="120.9656"><name>Hsinchu City God Temple</name><desc>Night food crawl</desc></wpt>
+  <wpt lat="24.8029" lon="120.9701"><name>Persimmon Hotel (N1)</name><desc>Bike-friendly hotel (1.1km to Giant)</desc></wpt>
+  <wpt lat="24.8016" lon="120.9716"><name>TRA Hsinchu Station (Bailout)</name><desc>Two-Iron bike train hub</desc></wpt>
+  <trk><name>Day 1 - Hsinchu 17km Coastline Shakedown (~18 km)</name><trkseg>
+    <trkpt lat="24.8065" lon="120.9768"/>
+    <trkpt lat="24.8190" lon="120.9550"/>
+    <trkpt lat="24.8489" lon="120.9203"/>
+    <trkpt lat="24.8358" lon="120.9163"/>
+    <trkpt lat="24.8120" lon="120.9460"/>
+    <trkpt lat="24.8045" lon="120.9656"/>
+    <trkpt lat="24.8029" lon="120.9701"/>
+  </trkseg></trk>
+</gpx>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>FIELD // TW-07 THREE.JS HOLOGRAPHIC TERRAIN MAP</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #111314; color: #F2F2EE; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; overflow: hidden; user-select: none; }
+  .app { height: 100vh; display: flex; flex-direction: column; border: 1px solid #2E3336; background: #111314; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 10px; border-bottom: 1px solid #2E3336; background: #191C1E; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .sig-tag { background: #E76120; color: #111211; font-weight: 800; padding: 2px 6px; letter-spacing: 0.08em; }
+  .title { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 12px; text-transform: uppercase; }
+  .btns { display: flex; flex-wrap: wrap; gap: 3px; }
+  .btn { border: 1px solid #2E3336; background: #111314; color: #969B9E; padding: 3px 7px; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+  .btn:hover { color: #F2F2EE; border-color: #E76120; }
+  .btn.on { background: #E76120; color: #111211; border-color: #E76120; }
+  .main { flex: 1; display: flex; min-height: 0; position: relative; }
+  .stage { flex: 1; position: relative; min-width: 0; background: #111314; overflow: hidden; }
+  .hud-tl { position: absolute; top: 8px; left: 8px; pointer-events: none; background: rgba(17,19,20,0.88); border: 1px solid #2E3336; padding: 4px 8px; font-size: 10px; color: #969B9E; }
+  .hud-tl b { color: #F2783D; }
+  .side { width: 265px; border-left: 1px solid #2E3336; background: #191C1E; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; overflow-y: auto; }
+  .lcd { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #111314; border: 1px solid #2E3336; padding: 6px; margin-bottom: 6px; }
+  .lcd-k { font-size: 9px; color: #969B9E; }
+  .lcd-v { font-size: 11px; font-weight: 700; color: #F2783D; }
+  .sec-h { font-size: 9px; color: #969B9E; border-top: 1px solid #2E3336; padding-top: 5px; margin-top: 6px; }
+  .stage-t { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 13px; text-transform: uppercase; margin-bottom: 2px; }
+  .coords { font-size: 10px; color: #F2783D; margin-bottom: 4px; }
+  .stay { font-size: 10px; background: #111314; border: 1px solid #2E3336; padding: 4px 6px; margin-top: 4px; }
+  .list { list-style: none; font-size: 10px; line-height: 1.4; }
+  .list li::before { content: "+ "; color: #E76120; }
+  .cta { display: block; text-align: center; text-decoration: none; background: #E76120; color: #111211; font-weight: 800; padding: 6px; margin-top: 8px; }
+  .hazard { height: 6px; background: repeating-linear-gradient(45deg, #E76120 0 6px, #111314 6px 12px); border-top: 1px solid #2E3336; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <div class="brand">
+      <span class="sig-tag">[FIELD // TW-07]</span>
+      <span class="title">Three.js Holographic Terrain</span>
+    </div>
+    <div class="btns" id="day-btns"></div>
+    <div class="btns">
+      <button class="btn" id="btn-fly">▶ FLY</button>
+      <button class="btn" id="btn-topo">3D / TOPO</button>
+      <button class="btn" id="btn-reset">RESET</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="hud-tl"><b>THREE.JS // SHADERMATERIAL</b> · ORBITCONTROLS · TUBEGEOMETRY · RAYCASTER</div>
+    </div>
+    <div class="side">
+      <div>
+        <div class="lcd">
+          <div><div class="lcd-k">ALTITUDE</div><div class="lcd-v" id="i-alt">2,300 M</div></div>
+          <div><div class="lcd-k">DISTANCE</div><div class="lcd-v" id="i-dist">~210 KM</div></div>
+          <div><div class="lcd-k">CLIMATE</div><div class="lcd-v" id="i-temp">4–22°C</div></div>
+          <div><div class="lcd-k">MODE</div><div class="lcd-v" id="i-mode">BIKE + VAN</div></div>
+        </div>
+        <div class="stage-t" id="i-title"></div>
+        <div class="coords" id="i-coords"></div>
+        <div class="stay" id="i-stay"></div>
+        <div class="sec-h">[CHECKPOINTS]</div>
+        <ul class="list" id="i-stops"></ul>
+        <div class="sec-h">[MUST-EAT ANCHORS]</div>
+        <ul class="list" id="i-food"></ul>
+      </div>
+      <a class="cta" id="i-map" href="#" target="_blank" rel="noopener">OPEN GOOGLE MAPS ↗</a>
+    </div>
+  </div>
+  <div class="hazard"></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const COAST = [
+  [25.29,121.53],[25.18,121.69],[25.01,121.99],[24.85,121.84],[24.60,121.86],[24.30,121.77],
+  [24.00,121.63],[23.60,121.54],[23.12,121.41],[22.75,121.15],[22.35,120.91],[21.90,120.85],
+  [21.94,120.73],[22.25,120.66],[22.47,120.44],[22.62,120.26],[22.99,120.16],[23.22,120.04],
+  [23.52,120.14],[23.81,120.22],[24.05,120.38],[24.28,120.52],[24.49,120.66],[24.67,120.84],
+  [24.85,120.92],[25.05,121.12],[25.17,121.41]
+];
+const PEAKS = [
+  { lat:23.470, lon:120.957, e:3952, r:0.28 }, { lat:24.383, lon:121.231, e:3886, r:0.26 },
+  { lat:24.142, lon:121.281, e:3422, r:0.26 }, { lat:23.478, lon:120.836, e:2300, r:0.20 },
+  { lat:23.505, lon:120.695, e:1405, r:0.15 }, { lat:23.428, lon:120.665, e:1450, r:0.14 },
+  { lat:22.950, lon:120.950, e:3200, r:0.26 }, { lat:23.850, lon:121.150, e:3100, r:0.26 },
+  { lat:25.170, lon:121.550, e:1120, r:0.12 }, { lat:24.602, lon:120.731, e:93,   r:0.06 }
+];
+const WAYPOINTS = [
+  { d:1, name:"Taipei Main Station", lat:25.0478, lon:121.5170, alt:12 },
+  { d:1, name:"Giant Hsinchu Zhonghua", lat:24.8166, lon:120.9936, alt:22 },
+  { d:1, name:"Nanliao Harbor", lat:24.8489, lon:120.9203, alt:8 },
+  { d:2, name:"Xiangshan Boardwalk", lat:24.7832, lon:120.9143, alt:6 },
+  { d:2, name:"Qiding WWII Tunnels", lat:24.7286, lon:120.8712, alt:32 },
+  { d:2, name:"Cape of Good Hope", lat:24.6020, lon:120.7312, alt:93 },
+  { d:2, name:"Tongxiao Shrine", lat:24.4927, lon:120.6820, alt:68 },
+  { d:2, name:"Dajia Jenn Lann Temple", lat:24.3452, lon:120.6236, alt:45 },
+  { d:2, name:"Ousea Hotel Wuqi (N2)", lat:24.2546, lon:120.5318, alt:12 },
+  { d:3, name:"Gaomei Wetlands", lat:24.3133, lon:120.5452, alt:4 },
+  { d:3, name:"Lukang Old Street", lat:24.0563, lon:120.4326, alt:10 },
+  { d:3, name:"Fangyuan Lighthouse", lat:23.9711, lon:120.3242, alt:5 },
+  { d:3, name:"Kindness Yuanlin (N3)", lat:23.9608, lon:120.5698, alt:28 },
+  { d:4, name:"Xiluo Red Bridge", lat:23.8138, lon:120.4611, alt:36 },
+  { d:4, name:"Giant Chiayi & Liyaou (N4)", lat:23.4832, lon:120.4457, alt:38 },
+  { d:5, name:"Fenqihu Station", lat:23.5046, lon:120.6952, alt:1405 },
+  { d:5, name:"Eryanping Cloud Trail", lat:23.4285, lon:120.6650, alt:1450 },
+  { d:6, name:"Tefuye Zizhong (2,300m)", lat:23.4783, lon:120.8364, alt:2300 },
+  { d:6, name:"Guanziling Mud Springs", lat:23.3372, lon:120.5063, alt:310 },
+  { d:7, name:"THSR Chiayi ➔ Taipei", lat:23.4596, lon:120.3233, alt:32 }
+];
+const DAYS = {
+  0:{ title:"FULL 7-DAY EXPEDITION", alt:"2,300 M", dist:"~210 KM", temp:"4–22°C", mode:"BIKE + VAN", stay:"Certified 自行車友善旅宿 N1–N3 · 0 Bikes N4–N6", stops:["Hsinchu 18km","Wuqi 72km","Yuanlin 68km","Chiayi 52km","Alishan 2,300m"], food:["Duck rice","Dajia taro","Fangyuan oysters","YUPASU BBQ"], map:"https://www.google.com/maps/dir/?api=1&origin=Giant+Hsinchu+Zhonghua+Store%2C+Hsinchu%2C+Taiwan&destination=Giant+Chiayi%2C+298+Linsen+West+Road%2C+Chiayi%2C+Taiwan&travelmode=bicycling", clat:23.75, clon:120.85, pos:[ -2.2, 2.5, 3.2 ] },
+  1:{ title:"D01 · HSINCHU", alt:"22 M", dist:"18 KM", temp:"16–20°C", mode:"TRA + BIKE", stay:"Persimmon / Guide / Howard Plaza (自行車友善旅宿)", stops:["Giant Hsinchu","Nanliao Fish Steps","17km Coastline"], food:["Miao Kou duck rice","City God Temple"], map:"https://www.google.com/maps/search/?api=1&query=Nanliao+Fishing+Port+Hsinchu", clat:24.83, clon:121.05, pos:[ -0.9, 1.4, 1.6 ] },
+  2:{ title:"D02 · TO WUQI", alt:"93 M", dist:"72 KM", temp:"16–21°C", mode:"TAILWIND", stay:"Ousea / Taichung Port Hotel (自行車友善旅宿)", stops:["Xiangshan (OPEN Mon)","Qiding Tunnels","Cape Good Hope","Dajia"], food:["Tongxiao chive buns","Dajia taro soup"], map:"https://www.google.com/maps/search/?api=1&query=Cape+of+Good+Hope+Houlong", clat:24.53, clon:120.72, pos:[ -1.3, 1.4, 1.8 ] },
+  3:{ title:"D03 · SEA-OX FLATS", alt:"28 M", dist:"68 KM", temp:"17–22°C", mode:"COAST BIKE", stay:"Kindness Yuanlin / Tian Zhong (自行車友善旅宿)", stops:["Gaomei Wetlands","Lukang","Fangyuan Sea-Ox","Lighthouse"], food:["Qingshui tube rice","Mudflat pearl oysters"], map:"https://www.google.com/maps/search/?api=1&query=Gaomei+Wetlands+Taichung", clat:24.08, clon:120.46, pos:[ -1.3, 1.4, 1.8 ] },
+  4:{ title:"D04 · CHIAYI DROP", alt:"38 M", dist:"52 KM", temp:"18–23°C", mode:"BIKE DROP", stay:"Liyaou / Orange Wenhua (0 bikes overnight)", stops:["Xiluo Red Bridge","Soy Vats","Giant Chiayi 15:00","Hinoki Village"], food:["Minxiong goose","Chiayi turkey rice"], map:"https://www.google.com/maps/search/?api=1&query=Xiluo+Bridge+Yunlin", clat:23.66, clon:120.48, pos:[ -1.2, 1.4, 1.8 ] },
+  5:{ title:"D05 · CLOUD RIDGES", alt:"1,450 M", dist:"RAIL + VAN", temp:"6–12°C", mode:"CLOUD HIKE", stay:"Fenqihu Hotel / Ming Yang Direct", stops:["Forest Train","13:00 Van trunk","Shizhuo Loop","Eryanping"], food:["Fenqihu bento","YUPASU Tsou BBQ (Thu OPEN)"], map:"https://www.google.com/maps/search/?api=1&query=Eryanping+Trail+Chiayi", clat:23.47, clon:120.72, pos:[ -1.3, 1.0, 1.4 ] },
+  6:{ title:"D06 · TEFUYE 2,300M", alt:"2,300 M", dist:"7.4 KM", temp:"4–10°C", mode:"VAN + HSR", stay:"CityInn II/III / Bee House (Fri Taipei)", stops:["Zizhong 2,300m","Tefuye Cypresses","Guanziling Mud","THSR 20:15"], food:["Alishan Oolong","Clay-oven chicken"], map:"https://www.google.com/maps/search/?api=1&query=Tefuye+Historic+Trail+Zizhong+Entrance", clat:23.43, clon:120.74, pos:[ -1.4, 1.0, 1.5 ] },
+  7:{ title:"D07 · TAIPEI FINALE", alt:"15 M", dist:"MRT A1", temp:"15–19°C", mode:"WALK + MRT", stay:"Free Hotel Bags till 19:15 (Midnight TPE)", stops:["Dihua St","Zhongshan/Chifeng","Chia Te","Airport MRT A1"], food:["Yongle brunch","Shin Yeh banquet"], map:"https://www.google.com/maps/search/?api=1&query=Dihua+Street+Taipei", clat:25.04, clon:121.51, pos:[ -0.8, 1.4, 1.6 ] }
+};
+
+function toW(lat, lon, elev) { return new THREE.Vector3((lon - 120.95) * 1.15, (elev / 3952) * 0.72, -(lat - 23.65) * 1.35); }
+function inPoly(lat, lon) {
+  let ins = false;
+  for (let i = 0, j = COAST.length - 1; i < COAST.length; j = i++) {
+    const yi = COAST[i][0], xi = COAST[i][1], yj = COAST[j][0], xj = COAST[j][1];
+    if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) ins = !ins;
+  }
+  return ins;
+}
+function getElev(lat, lon) {
+  if (!inPoly(lat, lon)) return 0;
+  let e = 25;
+  for (const p of PEAKS) {
+    const d2 = (lat - p.lat) ** 2 + ((lon - p.lon) * 0.9) ** 2;
+    e = Math.max(e, p.e * Math.exp(-d2 / (p.r * p.r * 0.45)));
+  }
+  return Math.min(3952, e);
+}
+
+const st = document.getElementById("stage");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111314);
+const camera = new THREE.PerspectiveCamera(45, st.clientWidth / st.clientHeight, 0.1, 40);
+camera.position.set(-2.2, 2.5, 3.2);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(st.clientWidth, st.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+st.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+// Terrain PlaneGeometry displaced & shaded via ShaderMaterial
+const geo = new THREE.PlaneGeometry(2.65, 5.0, 64, 96);
+geo.rotateX(-Math.PI / 2);
+const pos = geo.attributes.position;
+const elevAttr = new Float32Array(pos.count);
+const maskAttr = new Float32Array(pos.count);
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i), z = pos.getZ(i);
+  const lon = x / 1.15 + 120.95, lat = -z / 1.35 + 23.65;
+  const ins = inPoly(lat, lon), el = ins ? getElev(lat, lon) : 0;
+  pos.setY(i, (el / 3952) * 0.72);
+  elevAttr[i] = el; maskAttr[i] = ins ? 1.0 : 0.0;
+}
+geo.computeVertexNormals();
+geo.setAttribute("aElev", new THREE.BufferAttribute(elevAttr, 1));
+geo.setAttribute("aMask", new THREE.BufferAttribute(maskAttr, 1));
+
+const tMat = new THREE.ShaderMaterial({
+  uniforms: { uScanZ: { value: -2.4 } },
+  vertexShader: `attribute float aElev; attribute float aMask; varying vec3 vW; varying vec3 vN; varying float vE; varying float vM;
+    void main(){ vW=position; vN=normal; vE=aElev; vM=aMask; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `varying vec3 vW; varying vec3 vN; varying float vE; varying float vM; uniform float uScanZ;
+    void main(){
+      float gx=abs(fract(vW.x*6.0-0.5)-0.5)/max(fwidth(vW.x*6.0),0.001);
+      float gz=abs(fract(vW.z*6.0-0.5)-0.5)/max(fwidth(vW.z*6.0),0.001);
+      float grid=1.0-min(min(gx,gz),1.0);
+      if(vM<0.5){ gl_FragColor=vec4(mix(vec3(0.067,0.075,0.078),vec3(0.14,0.16,0.17),grid*0.55),1.0); return; }
+      float l=max(dot(normalize(vN),normalize(vec3(-0.5,0.85,0.35))),0.25);
+      vec3 col=mix(vec3(0.09,0.10,0.11),vec3(0.22,0.25,0.27),l*0.7);
+      float c200=abs(fract(vE/200.0-0.5)-0.5)/max(fwidth(vE/200.0),0.001);
+      float c1000=abs(fract(vE/1000.0-0.5)-0.5)/max(fwidth(vE/1000.0),0.001);
+      col=mix(col,vec3(0.34,0.38,0.40),(1.0-min(c200,1.0))*0.45);
+      col=mix(col,vec3(0.95,0.95,0.93),(1.0-min(c1000,1.0))*0.72);
+      col=mix(col,vec3(0.24,0.27,0.29),grid*0.35);
+      float scan=smoothstep(0.06,0.0,abs(vW.z-uScanZ));
+      col=mix(col,vec3(0.906,0.380,0.125),scan*0.85);
+      gl_FragColor=vec4(col,1.0);
+    }`,
+  side: THREE.DoubleSide
+});
+scene.add(new THREE.Mesh(geo, tMat));
+
+// TubeGeometry Route + Raycaster Nodes
+const curve = new THREE.CatmullRomCurve3(WAYPOINTS.map(w => toW(w.lat, w.lon, w.alt + 85)));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 140, 0.012, 6, false), new THREE.MeshBasicMaterial({ color: 0xE76120 })));
+
+const nodeMeshes = [];
+const boxGeo = new THREE.BoxGeometry(0.032, 0.032, 0.032);
+WAYPOINTS.forEach((w, idx) => {
+  const m = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0xF2F2EE }));
+  m.position.copy(toW(w.lat, w.lon, w.alt + 85));
+  m.userData = { idx, w };
+  scene.add(m); nodeMeshes.push(m);
+});
+
+const flyBeacon = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.048, 0.048), new THREE.MeshBasicMaterial({ color: 0xE76120 }));
+flyBeacon.visible = false;
+scene.add(flyBeacon);
+
+let activeDay = 0, selectedWp = 17, flying = false, flyT = 0, topo = false;
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+renderer.domElement.addEventListener("click", e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+  ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(nodeMeshes);
+  if (hits.length) { selectedWp = hits[0].object.userData.idx; selectDay(hits[0].object.userData.w.d); }
+});
+
+function selectDay(d) {
+  activeDay = d;
+  const info = DAYS[d], tgt = toW(info.clat, info.clon, 120);
+  controls.target.copy(tgt);
+  camera.position.set(tgt.x + info.pos[0], tgt.y + info.pos[1], tgt.z + info.pos[2]);
+  const wpIdx = WAYPOINTS.findIndex(w => w.d === (d === 0 ? 6 : d));
+  if (wpIdx >= 0) selectedWp = wpIdx;
+  nodeMeshes.forEach((m, i) => m.material.color.setHex(i === selectedWp ? 0xE76120 : (d === 0 || m.userData.w.d === d) ? 0xF2F2EE : 0x555854));
+  document.getElementById("day-btns").innerHTML = [0,1,2,3,4,5,6,7].map(x => `<button class="btn ${x===d?'on':''}" onclick="window._sd(${x})">${x===0?'ALL':'D0'+x}</button>`).join("");
+  const wp = WAYPOINTS[selectedWp];
+  document.getElementById("i-alt").textContent = wp ? `${wp.alt.toLocaleString()} M` : info.alt;
+  document.getElementById("i-dist").textContent = info.dist;
+  document.getElementById("i-temp").textContent = info.temp;
+  document.getElementById("i-mode").textContent = info.mode;
+  document.getElementById("i-title").textContent = info.title;
+  document.getElementById("i-coords").textContent = wp ? `+ ${wp.lat.toFixed(4)}°N ${wp.lon.toFixed(4)}°E · ${wp.name.toUpperCase()}` : "";
+  document.getElementById("i-stay").textContent = "STAY: " + info.stay;
+  document.getElementById("i-stops").innerHTML = info.stops.map(s => `<li>${s}</li>`).join("");
+  document.getElementById("i-food").innerHTML = info.food.map(f => `<li>${f}</li>`).join("");
+  document.getElementById("i-map").href = info.map;
+}
+window._sd = selectDay;
+
+document.getElementById("btn-fly").onclick = () => { flying = !flying; flyBeacon.visible = flying; document.getElementById("btn-fly").classList.toggle("on", flying); };
+document.getElementById("btn-topo").onclick = () => { topo = !topo; camera.position.set(controls.target.x, topo ? 4.8 : 2.2, controls.target.z + (topo ? 0.1 : 2.6)); document.getElementById("btn-topo").classList.toggle("on", topo); };
+document.getElementById("btn-reset").onclick = () => { flying = false; topo = false; flyBeacon.visible = false; selectDay(0); };
+
+window.addEventListener("resize", () => {
+  camera.aspect = st.clientWidth / st.clientHeight; camera.updateProjectionMatrix();
+  renderer.setSize(st.clientWidth, st.clientHeight);
+});
+
+selectDay(0);
+function animate() {
+  requestAnimationFrame(animate);
+  tMat.uniforms.uScanZ.value += 0.018;
+  if (tMat.uniforms.uScanZ.value > 2.4) tMat.uniforms.uScanZ.value = -2.4;
+  if (flying) { flyT = (flyT + 0.002) % 1; flyBeacon.position.copy(curve.getPointAt(flyT)); }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

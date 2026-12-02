@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Taiwan Coast to Clouds Expedition" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Day 4 - Beidou/Yuanlin to Xiluo Red Bridge &amp; Giant Chiayi (~52 km)</name><desc>Beidou/Yuanlin -&gt; Xiluo Red Truss Bridge -&gt; Yanping Soy Vats -&gt; Dounan -&gt; Minxiong Goose Pavilion -&gt; Giant Chiayi -&gt; Liyaou Hotel</desc></metadata>
+  <wpt lat="23.8726" lon="120.5256"><name>Beidou Route 1 Gate</name><desc>Morning roll south</desc></wpt>
+  <wpt lat="23.8068" lon="120.4601"><name>Xiluo Red Steel Truss Bridge</name><desc>1.9km crimson Warren truss over Zhuoshui River</desc></wpt>
+  <wpt lat="23.8012" lon="120.4618"><name>Xiluo Yanping Old Street &amp; Soy Vats</name><desc>Sun-fermenting clay soy vats &amp; mochi</desc></wpt>
+  <wpt lat="23.6728" lon="120.4809"><name>TRA Dounan Station (Bailout)</name><desc>1945 timber station &amp; Two-Iron bailout</desc></wpt>
+  <wpt lat="23.5554" lon="120.4316"><name>Minxiong Goose Pavilion</name><desc>Saltwater roast goose lunch + TRA Minxiong</desc></wpt>
+  <wpt lat="23.4832" lon="120.4457"><name>Giant Chiayi Store (Drop-Off)</name><desc>Return all 5 bikes at 298 Linsen W Rd</desc></wpt>
+  <wpt lat="23.4770" lon="120.4446"><name>Liyaou Hotel Chiayi (N4)</name><desc>2 baths + free N5-N6 bag desk storage</desc></wpt>
+  <trk><name>Day 4 - Beidou/Yuanlin to Xiluo Red Bridge &amp; Giant Chiayi (~52 km)</name><trkseg>
+    <trkpt lat="23.8726" lon="120.5256"/>
+    <trkpt lat="23.8068" lon="120.4601"/>
+    <trkpt lat="23.8012" lon="120.4618"/>
+    <trkpt lat="23.6728" lon="120.4809"/>
+    <trkpt lat="23.5990" lon="120.4560"/>
+    <trkpt lat="23.5554" lon="120.4316"/>
+    <trkpt lat="23.4832" lon="120.4457"/>
+    <trkpt lat="23.4770" lon="120.4446"/>
+  </trkseg></trk>
+</gpx>

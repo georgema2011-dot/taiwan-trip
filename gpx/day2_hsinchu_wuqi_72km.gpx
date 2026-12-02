@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Taiwan Coast to Clouds Expedition" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Day 2 - Hsinchu to Dajia &amp; Wuqi NE Tailwind (~72 km)</name><desc>Giant Hsinchu -&gt; Xiangshan Crab Boardwalk -&gt; Qiding WWII Tunnels -&gt; Guogang Tunnels -&gt; Cape of Good Hope -&gt; Baishatun -&gt; Tongxiao Shrine -&gt; Dajia -&gt; Ousea Hotel Wuqi</desc></metadata>
+  <wpt lat="24.8065" lon="120.9768"><name>Giant Hsinchu Zhonghua (Start)</name><desc>08:00 roll-out</desc></wpt>
+  <wpt lat="24.7770" lon="120.9102"><name>Xiangshan Crab Boardwalk</name><desc>Closed Tue &amp; +-2h high tide</desc></wpt>
+  <wpt lat="24.7286" lon="120.8712"><name>Qiding Twin Tunnels</name><desc>1928 brick portals + WWII bullet craters</desc></wpt>
+  <wpt lat="24.6860" lon="120.8725"><name>TRA Zhunan Station (Bailout)</name><desc>Two-Iron Coastal Line transfer</desc></wpt>
+  <wpt lat="24.6020" lon="120.7310"><name>Guogang 1922 Tunnels</name><desc>Three illuminated red-brick bores</desc></wpt>
+  <wpt lat="24.6024" lon="120.7314"><name>Cape of Good Hope</name><desc>93m wind turbine ridge</desc></wpt>
+  <wpt lat="24.5714" lon="120.7136"><name>Baishatun Gongtian Temple</name><desc>Coastal pilgrimage shrine + TRA Baishatun bailout</desc></wpt>
+  <wpt lat="24.4927" lon="120.6820"><name>Tongxiao Shrine &amp; Bunkers</name><desc>1937 Japanese cedar shrine &amp; chive buns</desc></wpt>
+  <wpt lat="24.3444" lon="120.6238"><name>Dajia Jenn Lann Temple</name><desc>Taro soup, Ba-Wan &amp; TRA Dajia bailout</desc></wpt>
+  <wpt lat="24.2546" lon="120.5318"><name>Ousea Hotel Wuqi (N2)</name><desc>72km finish near Gaomei Wetlands</desc></wpt>
+  <trk><name>Day 2 - Hsinchu to Dajia &amp; Wuqi NE Tailwind (~72 km)</name><trkseg>
+    <trkpt lat="24.8065" lon="120.9768"/>
+    <trkpt lat="24.7770" lon="120.9102"/>
+    <trkpt lat="24.7286" lon="120.8712"/>
+    <trkpt lat="24.6680" lon="120.8220"/>
+    <trkpt lat="24.6020" lon="120.7310"/>
+    <trkpt lat="24.6024" lon="120.7314"/>
+    <trkpt lat="24.5714" lon="120.7136"/>
+    <trkpt lat="24.4927" lon="120.6820"/>
+    <trkpt lat="24.3950" lon="120.6480"/>
+    <trkpt lat="24.3444" lon="120.6238"/>
+    <trkpt lat="24.2890" lon="120.5760"/>
+    <trkpt lat="24.2546" lon="120.5318"/>
+  </trkseg></trk>
+</gpx>
